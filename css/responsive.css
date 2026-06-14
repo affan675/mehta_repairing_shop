@@ -1,0 +1,152 @@
+/* =============================================
+   RESPONSIVE STYLES – MEHTA'S MOBILE REPAIR
+   Includes super hamburger menu (pure CSS)
+   ============================================= */
+
+/* ------- Mobile Navigation (Hamburger) ------- */
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.nav-toggle-label span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.nav-toggle:checked + .nav-toggle-label span:nth-child(1) {
+  transform: translateY(9.5px) rotate(45deg);
+}
+
+.nav-toggle:checked + .nav-toggle-label span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle:checked + .nav-toggle-label span:nth-child(3) {
+  transform: translateY(-9.5px) rotate(-45deg);
+}
+
+.nav-toggle:checked ~ nav {
+  max-height: 300px;
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ------- Tablet & Below (max-width: 768px) ------- */
+@media (max-width: 768px) {
+  .nav-toggle-label {
+    display: flex;
+  }
+
+  nav {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #1a1a1a;
+    margin-top: 1rem;
+    pointer-events: none;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #333;
+    width: 100%;
+    text-align: center;
+    color: white;
+    margin: 0;
+  }
+
+  header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .service-grid,
+  .pricing-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 🔥 NEW: cards stretch to fit screen */
+  .service-card,
+  .pricing-card {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  form {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  /* 🔥 NEW: centre status page content */
+  .status-lookup {
+    text-align: center;
+  }
+  .back-link {
+    text-align: center;
+  }
+}
+
+/* ------- Small Phones (max-width: 480px) ------- */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  .ticket-box {
+    font-size: 1.5rem;
+  }
+
+  .status-badge {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+  }
+}

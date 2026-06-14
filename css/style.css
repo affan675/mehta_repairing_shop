@@ -1,0 +1,437 @@
+/* css/style.css */
+:root {
+  --orange: #FF6D00;
+  --orange-dark: #E65100;
+  --black: #1A1A1A;
+  --light-gray: #F5F5F5;
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  line-height: 1.6;
+  background: var(--light-gray);
+}
+
+header {
+  background: var(--black);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+.logo span {
+  color: var(--orange);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: block;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+nav a:hover {
+  color: var(--orange);
+}
+
+/* ----- Animated Color Hero Section ----- */
+.hero {
+  /* fallback solid color */
+  background: linear-gradient(135deg, #ff6d00, #1a1a2e);
+  /* animated gradient: orange → deep blue → teal → orange */
+  background: linear-gradient(
+    270deg,
+    #ff6d00,
+    #1a1a2e,
+    #0f4c75,
+    #ff6d00
+  );
+  background-size: 800% 800%;
+
+  animation: gradientFlow 12s ease infinite;
+
+  color: white;
+  text-align: center;
+  padding: 5rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Optional subtle overlay pattern for texture */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Keep text readable and above overlay */
+.hero h1,
+.hero p,
+.hero .btn {
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 0.8rem 2rem;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn:hover {
+  background: var(--orange-dark);
+}
+
+.services-summary {
+  padding: 3rem 2rem;
+  text-align: center;
+  background: white;
+}
+.services-summary h2 {
+  margin-bottom: 2rem;
+}
+.service-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+.service-card {
+  background: var(--light-gray);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  width: 220px;
+  text-align: center;
+}
+.service-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.timings {
+  background: var(--orange);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+.map {
+  padding: 2rem;
+  background: white;
+}
+.map h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+}
+footer a {
+  color: var(--orange);
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #25D366;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 999;
+}
+.whatsapp-float img {
+  width: 35px;
+  height: 35px;
+}
+
+/* Pricing page */
+.pricing-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 2rem auto;
+  max-width: 800px;
+}
+.pricing-card {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  width: 250px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--orange);
+  margin: 0.5rem 0;
+}
+.note {
+  text-align: center;
+  font-style: italic;
+}
+
+/* Form styles */
+form {
+  background: white;
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.form-group {
+  margin-bottom: 1.5rem;
+}
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+input, select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+.sunday-warning {
+  color: red;
+  font-weight: 600;
+}
+
+/* Status page */
+.status-lookup {
+  max-width: 400px;
+  margin: 3rem auto;
+  text-align: center;
+}
+.status-box {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  font-weight: 600;
+  min-height: 60px;
+}
+
+/* Confirmation page */
+.confirmation {
+  text-align: center;
+  padding: 3rem;
+}
+.ticket-box {
+  background: var(--orange);
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  display: inline-block;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  margin-left: 1rem;
+}
+
+/* ---------- Footer Styles ---------- */
+.site-footer {
+  background: #111;
+  color: #ccc;
+  padding: 3rem 2rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+  justify-content: space-between;
+}
+
+.footer-brand h2 {
+  color: white;
+  font-size: 1.4rem;
+  margin-bottom: 0.3rem;
+}
+.footer-brand h2 span {
+  color: var(--orange);
+  font-weight: 600;
+  display: block;
+  font-size: 0.9rem;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: white;
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-links ul li {
+  margin-bottom: 0.4rem;
+}
+.footer-links a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover {
+  color: var(--orange);
+}
+
+.footer-contact p {
+  margin-bottom: 0.5rem;
+}
+.footer-contact a {
+  color: var(--orange);
+}
+
+/* Bottom bar with badge */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #333;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-bottom p {
+  color: #777;
+  margin: 0;
+}
+
+/* ------- Curved Status Badge ------- */
+.status-badge {
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;          /* Curved pill shape */
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #444;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Open state: glowing green */
+.status-badge.open {
+  background: #2ecc40;
+  color: #000;
+  box-shadow: 0 0 20px #2ecc40, 0 0 40px #2ecc4080;
+  animation: pulse 2s infinite;
+}
+
+/* Closed state: subtle red */
+.status-badge.closed {
+  background: #ff4136;
+  color: white;
+  box-shadow: 0 0 10px rgba(255,65,54,0.4);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px #2ecc40, 0 0 20px #2ecc4080; }
+  50% { box-shadow: 0 0 25px #2ecc40, 0 0 50px #2ecc40a0; }
+  100% { box-shadow: 0 0 10px #2ecc40, 0 0 20px #2ecc4080; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .footer-grid {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+.back-link {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.05rem;
+}
+
+.back-link a {
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed var(--orange);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.back-link a:hover {
+  color: var(--orange-dark);
+  border-bottom-style: solid;
+}

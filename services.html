@@ -1,0 +1,133 @@
+<!-- services.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services & Pricing - Mehta's Mobile Repair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+    <style>
+  /* 1. Center the main heading */
+  main h1 {
+    text-align: center;
+  }
+
+  /* 2. Interactive pricing cards */
+  .pricing-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    background: #fff5e6; /* subtle orange tint */
+    border-color: #ff6d00;
+  }
+
+  /* 3. Center the call-to-action button */
+  .btn {
+    display: block;
+    width: fit-content;
+    margin: 2rem auto 0;
+  }
+
+  /* 4. Ensure the note text is also centered */
+  .note {
+    text-align: center;
+  }
+  </style>
+</head>
+<body>
+  <header>
+  <div class="logo">MEHTA'S <span>MOBILE REPAIR</span></div>
+
+  <!-- Hidden checkbox controls the menu -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="nav-toggle-label">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="booking.html">Book Repair</a>
+    <a href="status.html">Check Status</a>
+  </nav>
+</header>
+
+  <main>
+    <h1>Our Services & Prices</h1>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Screen Replacement</h3>
+        <p class="price">₹800 – ₹2,500</p>
+        <p>Depends on model. Genuine parts, 30‑min job.</p>
+      </div>
+      <div class="pricing-card">
+        <h3>Battery Replacement</h3>
+        <p class="price">₹500 – ₹1,800</p>
+        <p>All brands. 6‑month warranty included.</p>
+      </div>
+      <div class="pricing-card">
+        <h3>Charging Port Repair</h3>
+        <p class="price">₹400 – ₹1,200</p>
+        <p>Cleaning or replacement. Fast fix.</p>
+      </div>
+      <div class="pricing-card">
+        <h3>Water Damage Repair</h3>
+        <p class="price">Starting ₹600</p>
+        <p>Ultrasonic cleaning + diagnosis.</p>
+      </div>
+      <div class="pricing-card">
+        <h3>Data Recovery</h3>
+        <p class="price">₹500 – ₹2,000*</p>
+        <p>*Depends on damage. We attempt recovery from dead phones.</p>
+      </div>
+    </div>
+    <p class="note">Prices may vary after physical inspection.</p>
+    <a href="booking.html" class="btn">Book a Repair</a>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>MEHTA'S <span>MOBILE REPAIR</span></h2>
+      <p>Fast & reliable same‑day phone repair.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book Repair</a></li>
+        <li><a href="status.html">Check Status</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📞 <a href="https://wa.me/919XXXXXXXXX">+91 9XXXXXXXXX</a></p>
+      <p>📍 Shop No. 5, Near XYZ Market, City</p>
+      <p>🕒 Mon‑Sat: 10 AM – 8 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Mehta's Mobile Repair. All rights reserved.</p>
+    <!-- OPEN/CLOSED STATUS BADGE (curved pill) -->
+    <div id="shop-status-badge" class="status-badge">Loading...</div>
+  </div>
+</footer>
+
+  <a href="https://wa.me/919XXXXXXXXX" class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

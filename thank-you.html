@@ -1,0 +1,81 @@
+<!-- thank-you.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You - Mehta's Mobile Repair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header>
+    <div class="logo">MEHTA'S <span>MOBILE REPAIR</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="booking.html">Book Repair</a>
+      <a href="status.html">Check Status</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="confirmation">
+      <h1>Booking Successful!</h1>
+      <p>Your repair request has been submitted.</p>
+      <div class="ticket-box">
+        <p>Your Ticket ID is:</p>
+        <span id="ticket-id">XXXXXX</span>
+      </div>
+      <p>Please save this ID to check your repair status later.</p>
+      <a href="status.html" class="btn">Check Status</a>
+      <a href="index.html" class="btn btn-outline">Back to Home</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>MEHTA'S <span>MOBILE REPAIR</span></h2>
+      <p>Fast & reliable same‑day phone repair.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book Repair</a></li>
+        <li><a href="status.html">Check Status</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📞 <a href="https://wa.me/919XXXXXXXXX">+91 9XXXXXXXXX</a></p>
+      <p>📍 Shop No. 5, Near XYZ Market, City</p>
+      <p>🕒 Mon‑Sat: 10 AM – 8 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Mehta's Mobile Repair. All rights reserved.</p>
+    <!-- OPEN/CLOSED STATUS BADGE (curved pill) -->
+    <div id="shop-status-badge" class="status-badge">Loading...</div>
+  </div>
+</footer>
+
+  <a href="https://wa.me/919XXXXXXXXX" class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <script>
+    // Extract ticket ID from URL parameter
+    const params = new URLSearchParams(window.location.search);
+    const ticket = params.get('ticket');
+    if (ticket) {
+      document.getElementById('ticket-id').textContent = ticket;
+    }
+  </script>
+</body>
+</html>
